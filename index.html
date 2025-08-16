@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZYE STORE - PPOB Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #1e272e;
+            --darker: #171e24;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--darker);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #b2bec3;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(162, 155, 254, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .products {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--darker);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .product-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .product-body {
+            padding: 25px;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #b2bec3;
+        }
+        
+        .product-features {
+            margin-bottom: 25px;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-features i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .product-footer {
+            padding: 0 25px 25px;
+            text-align: center;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: var(--darker);
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #b2bec3;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .qris-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qris-container img {
+            max-width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .verification-page {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .verification-page h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .verification-code {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+        
+        .bot-promo {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .bot-promo h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .bot-promo p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #b2bec3;
+        }
+        
+        .bot-username {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .bot-username:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--darker);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #b2bec3;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: #b2bec3;
+            line-height: 40px;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            color: #636e72;
+            font-size: 14px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    ZYE STORE
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#bot">Auto Bot</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>NOKOS PREMIUM TERMURAH</h1>
+            <p>Dapatkan nomor kosong (NOKOS) berkualitas untuk berbagai kebutuhan dengan harga terjangkau. Proses cepat, aman, dan terpercaya.</p>
+            <a href="#products" class="btn">Lihat Produk</a>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Price List NOKOS</h2>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS TELEGRAM FRESH</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">5K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor fresh baru</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar Telegram</li>
+                            <li><i class="fas fa-check-circle"></i> Nomor Indonesia</li>
+                            <li><i class="fas fa-check-circle"></i> Garansi 24 jam</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS TELEGRAM FRESH" data-price="5000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS TELEGRAM NON FRESH</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">4K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor bekas pakai</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar Telegram</li>
+                            <li><i class="fas fa-check-circle"></i> Nomor Indonesia</li>
+                            <li><i class="fas fa-check-circle"></i> Tanpa garansi</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS TELEGRAM NON FRESH" data-price="4000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS WA GARANSI</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">7K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor fresh baru</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar WhatsApp</li>
+                            <li><i class="fas fa-check-circle"></i> Nomor Indonesia</li>
+                            <li><i class="fas fa-check-circle"></i> Garansi 7 hari</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS WA GARANSI" data-price="7000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS WA NO GARANSI</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">5K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor fresh baru</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar WhatsApp</li>
+                            <li><i class="fas fa-check-circle"></i> Nomor Indonesia</li>
+                            <li><i class="fas fa-check-circle"></i> Tanpa garansi</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS WA NO GARANSI" data-price="5000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS TELEGRAM USA</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">7K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor USA fresh</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar Telegram</li>
+                            <li><i class="fas fa-check-circle"></i> Kualitas premium</li>
+                            <li><i class="fas fa-check-circle"></i> Garansi 24 jam</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS TELEGRAM USA" data-price="7000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS WA USA</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">10K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor USA fresh</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa daftar WhatsApp</li>
+                            <li><i class="fas fa-check-circle"></i> Kualitas premium</li>
+                            <li><i class="fas fa-check-circle"></i> Garansi 24 jam</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS WA USA" data-price="10000">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>NOKOS ALL APP</h3>
+                    </div>
+                    <div class="product-body">
+                        <div class="price">1K <span>/akun</span></div>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check-circle"></i> Nomor random</li>
+                            <li><i class="fas fa-check-circle"></i> Bisa untuk berbagai app</li>
+                            <li><i class="fas fa-check-circle"></i> Kualitas standar</li>
+                            <li><i class="fas fa-check-circle"></i> Tanpa garansi</li>
+                        </ul>
+                    </div>
+                    <div class="product-footer">
+                        <button class="btn btn-outline buy-btn" data-product="NOKOS ALL APP" data-price="1000">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bot-promo" id="bot">
+        <div class="container">
+            <h2>BELI LEBIH CEPAT DENGAN BOT OTOMATIS!</h2>
+            <p>Gunakan bot Telegram kami untuk proses pembelian yang lebih cepat, aman, dan otomatis. Tanpa perlu menunggu konfirmasi manual!</p>
+            <a href="https://t.me/Zyeautoorder2_bot" class="btn">Buka Bot Sekarang</a>
+            <div>
+                <a href="https://t.me/Zyeautoorder2_bot" class="bot-username">
+                    <i class="fab fa-telegram"></i> @Zyeautoorder2_bot
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">PEMBAYARAN</h2>
+            
+            <div class="form-group">
+                <label for="productName">Produk:</label>
+                <input type="text" id="productName" class="form-control" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="amount">Jumlah:</label>
+                <input type="number" id="amount" class="form-control" min="1" value="1">
+            </div>
+            
+            <div class="form-group">
+                <label>Total Pembayaran:</label>
+                <div class="price" id="totalPrice">0 <span>IDR</span></div>
+            </div>
+            
+            <div class="qris-container">
+                <p>Scan QRIS berikut untuk pembayaran:</p>
+                <img src="https://files.catbox.moe/qtr1tt.jpg" alt="QRIS Payment">
+                <p>Atau transfer manual ke rekening yang tertera</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="paymentProof">Upload Bukti Transfer:</label>
+                <input type="file" id="paymentProof" class="form-control" accept="image/*">
+            </div>
+            
+            <button class="btn" id="confirmPayment">Konfirmasi Pembayaran</button>
+        </div>
+    </div>
+
+    <!-- Verification Modal -->
+    <div class="modal" id="verificationModal">
+        <div class="modal-content">
+            <div class="verification-page">
+                <h2>VERIFIKASI NOKOS</h2>
+                <p>Silakan verifikasi pembelian Anda untuk mendapatkan nomor dan kode</p>
+                
+                <div id="verificationResult">
+                    <p>Nomor Anda:</p>
+                    <div class="verification-code" id="phoneNumber">+62 8XX-XXXX-XXXX</div>
+                    
+                    <p>Kode verifikasi:</p>
+                    <div class="verification-code" id="verificationCode">XXXXX</div>
+                    
+                    <p>Produk: <span id="verificationProduct"></span></p>
+                    
+                    <div class="form-group" style="margin-top: 30px;">
+                        <button class="btn" id="copyNumber">Salin Nomor</button>
+                        <button class="btn" id="copyCode">Salin Kode</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">ZYE STORE</div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#products">Products</a>
+                    <a href="#bot">Auto Bot</a>
+                    <a href="#">Kebijakan Privasi</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 ZYE STORE. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Buy button click handler
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.getAttribute('data-product');
+                const price = parseInt(this.getAttribute('data-price'));
+                
+                document.getElementById('productName').value = product;
+                document.getElementById('totalPrice').innerHTML = price + ' <span>IDR</span>';
+                
+                // Show payment modal
+                document.getElementById('paymentModal').style.display = 'block';
+                
+                // Update total price when amount changes
+                document.getElementById('amount').addEventListener('change', function() {
+                    const amount = parseInt(this.value) || 1;
+                    document.getElementById('totalPrice').innerHTML = (price * amount) + ' <span>IDR</span>';
+                });
+            });
+        });
+        
+        // Close modal handlers
+        document.querySelectorAll('.close-modal').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            });
+        });
+        
+        // Confirm payment handler
+        document.getElementById('confirmPayment').addEventListener('click', function() {
+            const paymentProof = document.getElementById('paymentProof').files.length;
+            
+            if (!paymentProof) {
+                alert('Silakan upload bukti transfer terlebih dahulu');
+                return;
+            }
+            
+            // Close payment modal
+            document.getElementById('paymentModal').style.display = 'none';
+            
+            // Show verification modal
+            const product = document.getElementById('productName').value;
+            document.getElementById('verificationProduct').textContent = product;
+            
+            // Generate random phone number and code based on product
+            let phoneNumber, verificationCode;
+            
+            if (product.includes('TELEGRAM')) {
+                // Telegram products
+                phoneNumber = '+62 8' + Math.floor(10000000 + Math.random() * 90000000);
+                
+                if (product.includes('USA')) {
+                    phoneNumber = '+1 ' + Math.floor(2000000000 + Math.random() * 8000000000);
+                }
+                
+                verificationCode = Math.floor(10000 + Math.random() * 90000); // 5 digit for Telegram
+            } else if (product.includes('WA')) {
+                // WhatsApp products
+                phoneNumber = '+62 8' + Math.floor(10000000 + Math.random() * 90000000);
+                
+                if (product.includes('USA')) {
+                    phoneNumber = '+1 ' + Math.floor(2000000000 + Math.random() * 8000000000);
+                }
+                
+                verificationCode = Math.floor(100000 + Math.random() * 900000); // 6 digit for WhatsApp
+            } else {
+                // ALL APP product
+                phoneNumber = '+62 8' + Math.floor(10000000 + Math.random() * 90000000);
+                verificationCode = Math.floor(10000 + Math.random() * 90000); // 5 digit default
+            }
+            
+            document.getElementById('phoneNumber').textContent = phoneNumber;
+            document.getElementById('verificationCode').textContent = verificationCode;
+            
+            document.getElementById('verificationModal').style.display = 'block';
+        });
+        
+        // Copy buttons handlers
+        document.getElementById('copyNumber').addEventListener('click', function() {
+            const phoneNumber = document.getElementById('phoneNumber').textContent;
+            navigator.clipboard.writeText(phoneNumber);
+            alert('Nomor berhasil disalin: ' + phoneNumber);
+        });
+        
+        document.getElementById('copyCode').addEventListener('click', function() {
+            const verificationCode = document.getElementById('verificationCode').textContent;
+            navigator.clipboard.writeText(verificationCode);
+            alert('Kode berhasil disalin: ' + verificationCode);
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
